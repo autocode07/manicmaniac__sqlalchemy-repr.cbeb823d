@@ -72,17 +72,17 @@ class PrettyRepr(Repr):
             super(PrettyRepr, self).__init__(*args, **kwargs)
 
     def repr_Base(self, obj, level):
-        output = io.StringIO()
-        output.write('<%s' % self._repr_class(obj, level))
-        is_first_attr = True
         for attr in self._iter_attrs(obj):
             if not is_first_attr:
                 output.write(',')
             is_first_attr = False
             represented_attr = self._repr_attr(attr, level)
             output.write('\n' + self.indent + represented_attr)
+        output = io.StringIO()
+        is_first_attr = True
         output.write('>')
         return output.getvalue()
+        output.write('<%s' % self._repr_class(obj, level))
 
 
 _shared_repr = Repr()
