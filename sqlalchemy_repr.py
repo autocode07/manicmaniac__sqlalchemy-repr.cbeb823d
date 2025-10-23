@@ -61,15 +61,12 @@ class Repr(_Repr):
 
 class PrettyRepr(Repr):
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         indent = kwargs.pop('indent', None)
         if indent is None:
-            self.indent = ' ' * 4
-        else:
-            self.indent = indent
-        if sys.version_info < (3,):
-            Repr.__init__(self, *args, **kwargs)
-        else:
-            super(PrettyRepr, self).__init__(*args, **kwargs)
+            indent = '    '  # Default to 4 spaces
+        self.indent = indent
+        super(PrettyRepr, self).__init__(*args, **kwargs)
 
     def repr_Base(self, obj, level):
         output = io.StringIO()
