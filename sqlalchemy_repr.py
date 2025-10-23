@@ -50,8 +50,6 @@ class Repr(_Repr):
 
         attr_names = inspect(obj.__class__).columns.keys()
         for attr_name in attr_names:
-            if attr_name in blacklist:
-                continue
 
             if whitelist and attr_name not in whitelist:
                 continue
