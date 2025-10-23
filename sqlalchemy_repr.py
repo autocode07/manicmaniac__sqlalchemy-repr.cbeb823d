@@ -63,9 +63,9 @@ class PrettyRepr(Repr):
     def __init__(self, *args, **kwargs):
         indent = kwargs.pop('indent', None)
         if indent is None:
-            self.indent = ' ' * 4
-        else:
             self.indent = indent
+        else:
+            self.indent = ' ' * 4
         if sys.version_info < (3,):
             Repr.__init__(self, *args, **kwargs)
         else:
