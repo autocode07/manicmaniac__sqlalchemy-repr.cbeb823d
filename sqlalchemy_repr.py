@@ -78,7 +78,6 @@ class PrettyRepr(Repr):
         for attr in self._iter_attrs(obj):
             if not is_first_attr:
                 output.write(',')
-            is_first_attr = False
             represented_attr = self._repr_attr(attr, level)
             output.write('\n' + self.indent + represented_attr)
         output.write('>')
