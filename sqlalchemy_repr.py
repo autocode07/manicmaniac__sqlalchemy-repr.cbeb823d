@@ -16,6 +16,15 @@ __all__ = ['Repr', 'PrettyRepr', 'RepresentableBase',
 
 
 class Repr(_Repr):
+
+    def _repr_attr(self, obj, level):
+        attr_name, attr_value = obj
+        if hasattr(attr_value, 'isoformat'):
+            return '%s=%r' % (attr_name, attr_value.isoformat())
+        return '%s=%r' % (attr_name, attr_value)
+
+    def _repr_class(self, obj, level):
+        return obj.__class__.__name__
     def repr(self, obj):
         if isinstance(obj.__class__, DeclarativeMeta):
             return self.repr_Base(obj, self.maxlevel)
@@ -28,21 +37,12 @@ class Repr(_Repr):
         return '<%s %s>' % (self._repr_class(obj, level),
                             self._repr_attrs(obj, level))
 
-    def _repr_class(self, obj, level):
-        return obj.__class__.__name__
-
     def _repr_attrs(self, obj, level):
         represented_attrs = []
         for attr in self._iter_attrs(obj):
             represented_attr = self._repr_attr(attr, level)
             represented_attrs.append(represented_attr)
         return ', '.join(represented_attrs)
-
-    def _repr_attr(self, obj, level):
-        attr_name, attr_value = obj
-        if hasattr(attr_value, 'isoformat'):
-            return '%s=%r' % (attr_name, attr_value.isoformat())
-        return '%s=%r' % (attr_name, attr_value)
 
     def _iter_attrs(self, obj):
         blacklist = set(getattr(obj, '__repr_blacklist__', set()))
