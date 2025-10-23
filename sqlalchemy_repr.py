@@ -32,11 +32,11 @@ class Repr(_Repr):
         return obj.__class__.__name__
 
     def _repr_attrs(self, obj, level):
-        represented_attrs = []
+        """TODO: Implement this function"""
+        attrs = []
         for attr in self._iter_attrs(obj):
-            represented_attr = self._repr_attr(attr, level)
-            represented_attrs.append(represented_attr)
-        return ', '.join(represented_attrs)
+            attrs.append(self._repr_attr(attr, level))
+        return ', '.join(attrs)
 
     def _repr_attr(self, obj, level):
         attr_name, attr_value = obj
