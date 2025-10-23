@@ -16,13 +16,6 @@ __all__ = ['Repr', 'PrettyRepr', 'RepresentableBase',
 
 
 class Repr(_Repr):
-    def repr(self, obj):
-        if isinstance(obj.__class__, DeclarativeMeta):
-            return self.repr_Base(obj, self.maxlevel)
-        if sys.version_info < (3,):
-            return _Repr.repr(self, obj)
-        else:
-            return super(Repr, self).repr(obj)
 
     def repr_Base(self, obj, level):
         return '<%s %s>' % (self._repr_class(obj, level),
